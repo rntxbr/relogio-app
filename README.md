@@ -1,114 +1,98 @@
-# Relógio Digital Analógico
+# Relógio Analógico Moderno
 
-Uma aplicação web que exibe um relógio analógico com ponteiros que se movem dinamicamente, mostrando o horário atual em tempo real.
+Relógio analógico web com design futurista, ponteiros dinâmicos e sincronização em tempo real.
 
-## Estrutura do Projeto
+## Conceito
 
-A aplicação é composta por três arquivos principais:
+Criar um relógio analógico que combine:
 
-- `index.html` - Estrutura HTML do relógio
-- `style.css` - Estilos e animações visuais
-- `main.js` - Lógica JavaScript para controle dos ponteiros
+- **Visual moderno**: Fundo preto com efeitos neon
+- **Funcionalidade real**: Ponteiros que se movem dinamicamente
+- **Precisão**: Sincronização com API mundial
+- **Performance**: Código otimizado e moderno
 
-## Lógica da Aplicação
+## Lógica de Desenvolvimento
 
-### Estrutura HTML
+### 1. Estrutura Base
 
-O relógio é construído com elementos HTML semânticos:
+```html
+<div class="clock-face">
+  <div class="marker"><div class="marker-dot"></div></div>
+  <!-- 12x -->
+  <div class="number"><span class="number-text">1</span></div>
+  <!-- 12x -->
+  <div class="hand hour-hand"></div>
+  <div class="hand minute-hand"></div>
+  <div class="hand second-hand"></div>
+  <div class="center-pin"></div>
+</div>
+```
 
-- **Container principal**: `.page-background` centraliza o relógio na tela
-- **Face do relógio**: `.clock-face` representa o círculo principal
-- **Marcadores**: 12 elementos `.marker` posicionados a cada 30 graus
-- **Números**: 12 elementos `.number` com os números de 1 a 12
-- **Ponteiros**: Três elementos `.hand` para horas, minutos e segundos
-- **Centro**: `.center-pin` fixa os ponteiros no centro
+### 2. Matemática dos Ponteiros
 
-### Sistema de Posicionamento CSS
+O círculo tem 360°, dividido em 12 horas = 30° por hora.
 
-O posicionamento dos elementos segue a matemática do círculo trigonométrico:
+**Fórmulas:**
 
-- **Marcadores**: Cada marcador é rotacionado em incrementos de 30 graus (360 / 12)
-- **Números**: Posicionados da mesma forma, mas com rotação inversa no texto para manter legibilidade
-- **Centro de rotação**: Todos os ponteiros usam `transform-origin: bottom center`
+- Segundos: `segundos × 6°` (60 segundos = 360°)
+- Minutos: `minutos × 6°` (60 minutos = 360°)
+- Horas: `(horas % 12) × 30° + minutos × 0.5°`
 
-### Lógica JavaScript - Classe Clock
+### 3. Posicionamento CSS
 
-A classe `Clock` gerencia todo o comportamento dinâmico:
+```css
+.marker:nth-child(1) {
+  transform: rotate(30deg);
+}
+.marker:nth-child(2) {
+  transform: rotate(60deg);
+}
+/* ... até 360deg */
+```
 
-#### Inicialização
+### 4. JavaScript Dinâmico
 
 ```javascript
-constructor() {
-  this.hourHand = document.querySelector(".hour-hand");
-  this.minuteHand = document.querySelector(".minute-hand");
-  this.secondHand = document.querySelector(".second-hand");
-  this.init();
+class Clock {
+  updateClock = (time) => {
+    const [hours, minutes, seconds] = [
+      time.getHours(),
+      time.getMinutes(),
+      time.getSeconds(),
+    ];
+    const angles = [
+      (hours % 12) * 30 + minutes * 0.5,
+      minutes * 6,
+      seconds * 6,
+    ];
+
+    [this.hourHand, this.minuteHand, this.secondHand].forEach((hand, i) => {
+      hand.style.transform = `translateX(-50%) rotate(${angles[i]}deg)`;
+    });
+  };
 }
 ```
 
-#### Obtenção do Horário
+## Tecnologias
 
-A aplicação usa a API WorldTime para obter o horário preciso:
+- **CSS Grid**: Centralização perfeita
+- **CSS Gradients**: Efeitos visuais modernos
+- **ES6+**: Arrow functions, destructuring, async/await
+- **WorldTime API**: Sincronização precisa
 
-- **Fonte principal**: `https://worldtimeapi.org/api/timezone/America/Sao_Paulo`
-- **Fallback**: Horário local do sistema caso a API falhe
-- **Atualização**: Executa a cada 1000ms (1 segundo)
+## Design
 
-#### Cálculo dos Ângulos
+- **Fundo**: Preto com gradiente radial
+- **Ponteiros**: Branco (horas), roxo (minutos), cinza (segundos)
+- **Efeitos**: Glow neon em todos os elementos
+- **Centralização**: CSS Grid com `place-items: center`
 
-A rotação dos ponteiros segue fórmulas matemáticas específicas:
+## Arquivos
 
-1. **Ponteiro dos segundos**: `segundos * 6 graus`
+- `index.html` - Estrutura semântica
+- `style.css` - Estilos modernos (150 linhas)
+- `main.js` - Lógica dinâmica (30 linhas)
 
-   - 60 segundos = 360 graus (6 graus por segundo)
+## Desenvolvido por
 
-2. **Ponteiro dos minutos**: `minutos * 6 graus`
-
-   - 60 minutos = 360 graus (6 graus por minuto)
-
-3. **Ponteiro das horas**: `(horas % 12) * 30 + minutos * 0.5 graus`
-   - 12 horas = 360 graus (30 graus por hora)
-   - Movimento suave baseado nos minutos (0.5 grau por minuto)
-
-#### Aplicação das Rotações
-
-```javascript
-this.hourHand.style.transform = `translateX(-50%) rotate(${hourAngle}deg)`;
-this.minuteHand.style.transform = `translateX(-50%) rotate(${minuteAngle}deg)`;
-this.secondHand.style.transform = `translateX(-50%) rotate(${secondAngle}deg)`;
-```
-
-### Estilo Visual
-
-O design utiliza o conceito de "neomorphism":
-
-- **Sombras externas**: Criam profundidade (box-shadow positiva)
-- **Sombras internas**: Simulam reentrâncias (box-shadow: inset)
-- **Cores neutras**: Paleta baseada em tons de cinza
-- **Gradientes sutis**: Criados através de múltiplas sombras
-
-### Tratamento de Erros
-
-A aplicação implementa fallback robusto:
-
-- Se a API externa falhar, usa `new Date()` local
-- Logs de warning informam sobre problemas de conectividade
-- Continua funcionando mesmo offline
-
-### Performance
-
-Otimizações implementadas:
-
-- **Transições CSS**: Movimento suave dos ponteiros
-- **setInterval eficiente**: Atualização mínima necessária (1 segundo)
-- **Seletores DOM reutilizados**: Evita busca repetida dos elementos
-
-## Arquitetura
-
-A aplicação segue o padrão de separação de responsabilidades:
-
-- **HTML**: Estrutura semântica
-- **CSS**: Apresentação visual e posicionamento
-- **JavaScript**: Lógica de negócio e manipulação dinâmica
-
-Esta arquitetura permite fácil manutenção e extensão do código.
+[Renato Khael](https://www.linkedin.com/in/rkhael/)

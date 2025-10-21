@@ -9,54 +9,46 @@ body {
   width: 100%;
   height: 100%;
   overflow: hidden;
+  background: #000;
 }
 
 .page-background {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  display: grid;
+  place-items: center;
   width: 100vw;
   height: 100vh;
-  background: #ffffff;
-  font-family: "Helvetica Neue", "Arial", sans-serif;
-  margin: 0;
-  padding: 0;
+  background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+  font-family: system-ui, -apple-system, sans-serif;
 }
 
 .clock-container {
-  max-width: 333px;
-  max-height: 444px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  display: grid;
+  place-items: center;
 }
 
 .clock-face {
-  width: 300px;
-  height: 300px;
-  background-color: #e0e5ec;
+  --size: 300px;
+  width: var(--size);
+  height: var(--size);
+  background: conic-gradient(from 0deg, #2a2a2a, #1a1a1a, #2a2a2a);
   border-radius: 50%;
-  box-shadow: 12px 12px 24px #a3b1c6, -12px -12px 24px #ffffff;
   position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  box-shadow: 0 0 50px rgba(0, 255, 100, 0.1), inset 0 0 30px rgba(0, 0, 0, 0.5),
+    0 0 0 2px rgba(0, 255, 100, 0.2);
 }
 
 .clock-face::before {
   content: "";
   position: absolute;
-  width: 92%;
-  height: 92%;
-  background-color: transparent;
+  inset: 8px;
+  background: radial-gradient(circle, #1a1a1a 0%, #0a0a0a 100%);
   border-radius: 50%;
-  box-shadow: inset 8px 8px 16px #a3b1c6, inset -8px -8px 16px #ffffff;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
 }
 
 .marker {
   position: absolute;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   z-index: 1;
 }
 
@@ -68,158 +60,141 @@ body {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: #e0e5ec;
-  box-shadow: inset 1px 1px 2px #a3b1c6, inset -1px -1px 2px #ffffff;
+  background: #00ff64;
+  box-shadow: 0 0 10px #00ff64;
 }
 
-.marker-1 {
+.marker:nth-child(3n) .marker-dot {
+  width: 8px;
+  height: 8px;
+  box-shadow: 0 0 15px #00ff64;
+}
+
+.marker:nth-child(1) {
   transform: rotate(30deg);
 }
-.marker-2 {
+.marker:nth-child(2) {
   transform: rotate(60deg);
 }
-.marker-3 {
+.marker:nth-child(3) {
   transform: rotate(90deg);
 }
-.marker-3 .marker-dot {
-  width: 8px;
-  height: 8px;
-}
-.marker-4 {
+.marker:nth-child(4) {
   transform: rotate(120deg);
 }
-.marker-5 {
+.marker:nth-child(5) {
   transform: rotate(150deg);
 }
-.marker-6 {
+.marker:nth-child(6) {
   transform: rotate(180deg);
 }
-.marker-6 .marker-dot {
-  width: 8px;
-  height: 8px;
-}
-.marker-7 {
+.marker:nth-child(7) {
   transform: rotate(210deg);
 }
-.marker-8 {
+.marker:nth-child(8) {
   transform: rotate(240deg);
 }
-.marker-9 {
+.marker:nth-child(9) {
   transform: rotate(270deg);
 }
-.marker-9 .marker-dot {
-  width: 8px;
-  height: 8px;
-}
-.marker-10 {
+.marker:nth-child(10) {
   transform: rotate(300deg);
 }
-.marker-11 {
+.marker:nth-child(11) {
   transform: rotate(330deg);
 }
-.marker-12 {
+.marker:nth-child(12) {
   transform: rotate(360deg);
-}
-.marker-12 .marker-dot {
-  width: 8px;
-  height: 8px;
 }
 
 .number {
   position: absolute;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   text-align: center;
   font-size: 24px;
   font-weight: 600;
-  color: #b8c1d1;
-  text-shadow: 1px 1px 1px #ffffff, -1px -1px 1px #a3b1c6;
+  color: #00ff64;
+  text-shadow: 0 0 10px #00ff64;
   z-index: 2;
 }
 
-.number-1 {
+.number:nth-child(13) {
   transform: rotate(30deg);
 }
-.number-1-text {
-  display: inline-block;
-  transform: translateY(35px) rotate(-30deg);
-}
-.number-2 {
+.number:nth-child(14) {
   transform: rotate(60deg);
 }
-.number-2-text {
-  display: inline-block;
-  transform: translateY(35px) rotate(-60deg);
-}
-.number-3 {
+.number:nth-child(15) {
   transform: rotate(90deg);
 }
-.number-3-text {
-  display: inline-block;
-  transform: translateY(35px) rotate(-90deg);
-}
-.number-4 {
+.number:nth-child(16) {
   transform: rotate(120deg);
 }
-.number-4-text {
-  display: inline-block;
-  transform: translateY(35px) rotate(-120deg);
-}
-.number-5 {
+.number:nth-child(17) {
   transform: rotate(150deg);
 }
-.number-5-text {
-  display: inline-block;
-  transform: translateY(35px) rotate(-150deg);
-}
-.number-6 {
+.number:nth-child(18) {
   transform: rotate(180deg);
 }
-.number-6-text {
-  display: inline-block;
-  transform: translateY(35px) rotate(-180deg);
-}
-.number-7 {
+.number:nth-child(19) {
   transform: rotate(210deg);
 }
-.number-7-text {
-  display: inline-block;
-  transform: translateY(35px) rotate(-210deg);
-}
-.number-8 {
+.number:nth-child(20) {
   transform: rotate(240deg);
 }
-.number-8-text {
-  display: inline-block;
-  transform: translateY(35px) rotate(-240deg);
-}
-.number-9 {
+.number:nth-child(21) {
   transform: rotate(270deg);
 }
-.number-9-text {
-  display: inline-block;
-  transform: translateY(35px) rotate(-270deg);
-}
-.number-10 {
+.number:nth-child(22) {
   transform: rotate(300deg);
 }
-.number-10-text {
-  display: inline-block;
-  transform: translateY(35px) rotate(-300deg);
-}
-.number-11 {
+.number:nth-child(23) {
   transform: rotate(330deg);
 }
-.number-11-text {
-  display: inline-block;
-  transform: translateY(35px) rotate(-330deg);
-}
-.number-12 {
+.number:nth-child(24) {
   transform: rotate(360deg);
 }
-.number-12-text {
+
+.number-text {
   display: inline-block;
-  transform: translateY(35px) rotate(-360deg);
+  transform: translateY(35px) rotate(calc(var(--i, 0) * -30deg));
+}
+
+.number:nth-child(13) .number-text {
+  --i: 1;
+}
+.number:nth-child(14) .number-text {
+  --i: 2;
+}
+.number:nth-child(15) .number-text {
+  --i: 3;
+}
+.number:nth-child(16) .number-text {
+  --i: 4;
+}
+.number:nth-child(17) .number-text {
+  --i: 5;
+}
+.number:nth-child(18) .number-text {
+  --i: 6;
+}
+.number:nth-child(19) .number-text {
+  --i: 7;
+}
+.number:nth-child(20) .number-text {
+  --i: 8;
+}
+.number:nth-child(21) .number-text {
+  --i: 9;
+}
+.number:nth-child(22) .number-text {
+  --i: 10;
+}
+.number:nth-child(23) .number-text {
+  --i: 11;
+}
+.number:nth-child(24) .number-text {
+  --i: 12;
 }
 
 .hand {
@@ -228,81 +203,84 @@ body {
   left: 50%;
   transform-origin: bottom center;
   border-radius: 10px 10px 0 0;
-  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.15);
+  z-index: 5;
+  transition: transform 0.1s ease-out;
 }
 
 .hour-hand {
   width: 8px;
   height: 50px;
-  background: #4a5463;
+  background: linear-gradient(to top, #ffffff, #e0e0e0);
+  box-shadow: 0 0 20px #ffffff;
   transform: translateX(-50%) rotate(0deg);
-  z-index: 5;
-  transition: transform 0.3s ease-in-out;
 }
 
 .minute-hand {
   width: 6px;
   height: 80px;
-  background: #7a8a9e;
+  background: linear-gradient(to top, #8b5cf6, #7c3aed);
+  box-shadow: 0 0 20px #8b5cf6;
   transform: translateX(-50%) rotate(0deg);
   z-index: 6;
-  transition: transform 0.3s ease-in-out;
 }
 
 .second-hand {
   width: 3px;
   height: 100px;
-  background: #e65e5e;
+  background: linear-gradient(to top, #6b7280, #4b5563);
+  box-shadow: 0 0 15px #6b7280;
   transform: translateX(-50%) rotate(0deg);
   z-index: 7;
-  transition: transform 0.1s ease-in-out;
 }
 
 .center-pin {
   width: 20px;
   height: 20px;
-  background: #e0e5ec;
+  background: radial-gradient(circle, #8b5cf6, #7c3aed);
   border-radius: 50%;
   position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   z-index: 10;
-  box-shadow: inset 3px 3px 6px #a3b1c6, inset -3px -3px 6px #ffffff;
+  box-shadow: 0 0 20px #8b5cf6;
 }
 
 .center-pin::after {
   content: "";
   position: absolute;
-  top: 50%;
-  left: 50%;
+  inset: 50%;
   transform: translate(-50%, -50%);
   width: 6px;
   height: 6px;
-  background: #4a5463;
+  background: #000;
   border-radius: 50%;
 }
 
-@keyframes rotate-seconds {
-  from {
-    transform: translateX(-50%) rotate(0deg);
-  }
-  to {
-    transform: translateX(-50%) rotate(360deg);
-  }
+.footer {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
 }
 
-@keyframes rotate-minutes {
-  from {
-    transform: translateX(-50%) rotate(186deg);
-  }
-  to {
-    transform: translateX(-50%) rotate(546deg);
-  }
+.footer p {
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+  text-align: center;
+  font-family: system-ui, -apple-system, sans-serif;
 }
 
-@keyframes rotate-hours {
-  from {
-    transform: translateX(-50%) rotate(105.5deg);
-  }
-  to {
-    transform: translateX(-50%) rotate(465.5deg);
-  }
+.footer a {
+  color: #00ff64;
+  text-decoration: none;
+  font-weight: 500;
+  text-shadow: 0 0 5px #00ff64;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+  text-shadow: 0 0 10px #00ff64;
 }

@@ -1,58 +1,46 @@
 class Clock {
   constructor() {
-    this.hourHand = document.querySelector(".hour-hand");
-    this.minuteHand = document.querySelector(".minute-hand");
-    this.secondHand = document.querySelector(".second-hand");
+    [this.hourHand, this.minuteHand, this.secondHand] = [
+      ".hour-hand",
+      ".minute-hand",
+      ".second-hand",
+    ].map((selector) => document.querySelector(selector));
 
     this.init();
   }
 
-  init() {
+  init = () => {
     this.getCurrentTime();
-    // Atualiza a cada segundo
-    setInterval(() => this.getCurrentTime(), 1000);
-  }
+    setInterval(this.getCurrentTime, 1000);
+  };
 
-  async getCurrentTime() {
+  getCurrentTime = async () => {
     try {
-      // Usando a API WorldTime para obter o horário atual
-      const response = await fetch(
+      const { datetime } = await fetch(
         "https://worldtimeapi.org/api/timezone/America/Sao_Paulo"
-      );
-      const data = await response.json();
-
-      // Extraindo a data/hora da resposta
-      const currentTime = new Date(data.datetime);
-      this.updateClock(currentTime);
-    } catch (error) {
-      console.warn(
-        "Erro ao obter horário da API, usando horário local:",
-        error
-      );
-      // Fallback para horário local se a API falhar
-      const currentTime = new Date();
-      this.updateClock(currentTime);
+      ).then((r) => r.json());
+      this.updateClock(new Date(datetime));
+    } catch {
+      this.updateClock(new Date());
     }
-  }
+  };
 
-  updateClock(time) {
-    const hours = time.getHours();
-    const minutes = time.getMinutes();
-    const seconds = time.getSeconds();
+  updateClock = (time) => {
+    const [hours, minutes, seconds] = [
+      time.getHours(),
+      time.getMinutes(),
+      time.getSeconds(),
+    ];
+    const angles = [
+      (hours % 12) * 30 + minutes * 0.5,
+      minutes * 6,
+      seconds * 6,
+    ];
 
-    // Calculando os ângulos dos ponteiros
-    const hourAngle = (hours % 12) * 30 + minutes * 0.5; // 30 graus por hora + movimento dos minutos
-    const minuteAngle = minutes * 6; // 6 graus por minuto
-    const secondAngle = seconds * 6; // 6 graus por segundo
-
-    // Aplicando as rotações aos ponteiros
-    this.hourHand.style.transform = `translateX(-50%) rotate(${hourAngle}deg)`;
-    this.minuteHand.style.transform = `translateX(-50%) rotate(${minuteAngle}deg)`;
-    this.secondHand.style.transform = `translateX(-50%) rotate(${secondAngle}deg)`;
-  }
+    [this.hourHand, this.minuteHand, this.secondHand].forEach((hand, i) => {
+      hand.style.transform = `translateX(-50%) rotate(${angles[i]}deg)`;
+    });
+  };
 }
 
-// Inicializar o relógio quando o DOM estiver carregado
-document.addEventListener("DOMContentLoaded", () => {
-  new Clock();
-});
+document.addEventListener("DOMContentLoaded", () => new Clock());
