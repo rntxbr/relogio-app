@@ -1,15 +1,8 @@
-# Relógio Analógico Moderno
+# Desafio Relógio Analógico
 
-Relógio analógico web com design futurista, ponteiros dinâmicos e sincronização em tempo real.
+Relógio analógico com ponteiros dinâmicos e sincronização em tempo real.
 
-## Conceito
-
-Criar um relógio analógico que combine:
-
-- **Visual moderno**: Fundo preto com efeitos neon
-- **Funcionalidade real**: Ponteiros que se movem dinamicamente
-- **Precisão**: Sincronização com API mundial
-- **Performance**: Código otimizado e moderno
+![Relógio Analógico Moderno](screen.png)
 
 ## Lógica de Desenvolvimento
 
